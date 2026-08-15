@@ -33,7 +33,13 @@ app.get('/api/pincode/:pincode', (req, res) => {
 // GET /api/area/:name - partial match on area name (case insensitive)
 app.get('/api/area/:name', (req, res) => {
   const { name } = req.params
-  const searchTerm = `%${name}%`
+
+  // was matching everything when name was empty/just spaces, adding a check for that
+  if (!name || name.trim() === '') {
+    return res.status(400).json({ message: 'Please enter an area name.' })
+  }
+
+  const searchTerm = `%${name.trim()}%`
 
   db.all('SELECT * FROM pincodes WHERE area_name LIKE ? COLLATE NOCASE', [searchTerm], (err, rows) => {
     if (err) {
