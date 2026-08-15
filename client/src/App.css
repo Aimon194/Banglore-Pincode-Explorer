@@ -5,8 +5,15 @@
 }
 
 .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 20px;
   border-bottom: 1px solid #ddd;
+}
+
+.app-header h1 {
+  font-size: 22px;
 }
 
 .main-content {
@@ -14,6 +21,17 @@
   max-width: 700px;
   margin: 0 auto;
   padding: 20px;
+  width: 100%;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.search-type-toggle {
+  margin-bottom: 10px;
+  display: flex;
+  gap: 20px;
 }
 
 .search-bar-row {
@@ -24,6 +42,9 @@
 .search-input {
   flex: 1;
   padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 15px;
 }
 
 .search-btn {
@@ -31,6 +52,12 @@
   color: white;
   border: none;
   padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.search-btn:hover {
+  background-color: #145ea8;
 }
 
 .error-text {
@@ -38,10 +65,56 @@
   margin: 15px 0;
 }
 
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 .result-card {
   border: 1px solid #ddd;
+  border-radius: 6px;
   padding: 15px;
-  margin-bottom: 10px;
+}
+
+.result-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.result-card p {
+  margin: 4px 0;
+}
+
+.copy-btn {
+  background-color: #eeeeee;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.spinner-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.spinner {
+  border: 4px solid #eee;
+  border-top: 4px solid #1976d2;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .app-footer {
@@ -50,4 +123,11 @@
   border-top: 1px solid #ddd;
   font-size: 13px;
   color: #666;
+}
+
+/* responsive - stack search bar on small screens */
+@media (max-width: 500px) {
+  .search-bar-row {
+    flex-direction: column;
+  }
 }
