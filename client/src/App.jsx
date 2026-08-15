@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import axios from 'axios'
 import ResultCard from './components/ResultCard.jsx'
 import RecentSearches from './components/RecentSearches.jsx'
@@ -12,11 +12,20 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [hasSearched, setHasSearched] = useState(false)
+  const [darkMode, setDarkMode] = useState(false)
 
   const [recentSearches, setRecentSearches] = useState(() => {
     const saved = localStorage.getItem('recentSearches')
     return saved ? JSON.parse(saved) : []
   })
+
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode')
+    } else {
+      document.body.classList.remove('dark-mode')
+    }
+  }, [darkMode])
 
   function saveToRecentSearches(term) {
     // keep only last 5, remove duplicates so same term doesn't show twice
@@ -78,6 +87,9 @@ function App() {
     <div className="app-container">
       <header className="app-header">
         <h1>Bangalore Pincode Explorer</h1>
+        <button className="dark-toggle-btn" onClick={() => setDarkMode(!darkMode)}>
+          {darkMode ? 'Light Mode' : 'Dark Mode'}
+        </button>
       </header>
 
       <main className="main-content">

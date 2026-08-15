@@ -16,6 +16,14 @@
   font-size: 22px;
 }
 
+.dark-toggle-btn {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
 .main-content {
   flex: 1;
   max-width: 700px;
@@ -97,6 +105,28 @@
   font-size: 13px;
 }
 
+.recent-searches {
+  margin-top: 25px;
+}
+
+.recent-searches h4 {
+  margin-bottom: 10px;
+}
+
+.recent-searches-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recent-search-chip {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
 .spinner-container {
   text-align: center;
   margin: 20px 0;
@@ -125,9 +155,29 @@
   color: #666;
 }
 
+/* dark mode overrides */
+body.dark-mode .app-header,
+body.dark-mode .app-footer {
+  border-color: #333;
+}
+
+body.dark-mode .result-card,
+body.dark-mode .search-input,
+body.dark-mode .copy-btn,
+body.dark-mode .recent-search-chip {
+  border-color: #444;
+  background-color: #1e1e1e;
+  color: #eee;
+}
+
 /* responsive - stack search bar on small screens */
 @media (max-width: 500px) {
   .search-bar-row {
     flex-direction: column;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: 10px;
   }
 }

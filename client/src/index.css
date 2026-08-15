@@ -24,3 +24,9 @@ body.dark-mode {
   background-color: #121212;
   color: #eeeeee;
 }
+
+/* dark mode - toggled by adding this class to body */
+body.dark-mode {
+  background-color: #121212;
+  color: #eeeeee;
+}
