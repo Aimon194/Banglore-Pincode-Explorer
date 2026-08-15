@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import ResultCard from './components/ResultCard.jsx'
+import RecentSearches from './components/RecentSearches.jsx'
 import Spinner from './components/Spinner.jsx'
 import './App.css'
 
@@ -10,6 +11,19 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [hasSearched, setHasSearched] = useState(false)
+
+  const [recentSearches, setRecentSearches] = useState(() => {
+    const saved = localStorage.getItem('recentSearches')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  function saveToRecentSearches(term) {
+    // keep only last 5, remove duplicates so same term doesn't show twice
+    const updated = [term, ...recentSearches.filter((item) => item !== term)].slice(0, 5)
+    setRecentSearches(updated)
+    localStorage.setItem('recentSearches', JSON.stringify(updated))
+  }
 
   async function handleSearch(e) {
     e.preventDefault()
@@ -29,6 +43,7 @@ function App() {
     }
 
     setLoading(true)
+    setHasSearched(true)
 
     try {
       let response
@@ -38,10 +53,24 @@ function App() {
         response = await axios.get(`/api/area/${trimmedInput}`)
       }
       setResults(response.data)
+      saveToRecentSearches(trimmedInput)
     } catch (err) {
-      setErrorMsg('No results found. Try a different pincode or area name.')
+      if (err.response && err.response.status === 404) {
+        setErrorMsg('No results found. Try a different pincode or area name.')
+      } else {
+        setErrorMsg('Something went wrong. Please try again.')
+      }
     } finally {
       setLoading(false)
+    }
+  }
+
+  function handleRecentSearchClick(term) {
+    setSearchInput(term)
+    if (/^\d{6}$/.test(term)) {
+      setSearchType('pincode')
+    } else {
+      setSearchType('area')
     }
   }
 
@@ -91,6 +120,10 @@ function App() {
         {loading && <Spinner />}
         {errorMsg && <p className="error-text">{errorMsg}</p>}
 
+        {!loading && !errorMsg && hasSearched && results.length === 0 && (
+          <p className="error-text">No results found.</p>
+        )}
+
         {!loading && results.length > 0 && (
           <div className="results-list">
             {results.map((item) => (
@@ -98,6 +131,8 @@ function App() {
             ))}
           </div>
         )}
+
+        <RecentSearches searches={recentSearches} onSearchClick={handleRecentSearchClick} />
       </main>
 
       <footer className="app-footer">
